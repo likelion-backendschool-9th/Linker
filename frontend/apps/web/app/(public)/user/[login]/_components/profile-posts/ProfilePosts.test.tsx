@@ -50,7 +50,9 @@ describe('profile work sections', () => {
     vi.mocked(apiFetch).mockResolvedValue({ items: [post, { ...post, id: 6, excerpt: null }] });
     renderWithProviders(<ProfilePosts login="octocat" pinnedPostIds={[5]} embedded />);
 
-    const [pinned, plain] = await screen.findAllByRole('article');
+    const cards = await screen.findAllByRole('article');
+    expect(cards).toHaveLength(2);
+    const [pinned, plain] = cards as [HTMLElement, HTMLElement];
     expect(within(pinned).getByText('대표')).toBeInTheDocument();
     expect(within(pinned).getByText('프로필에 보이는 작업물 미리보기입니다.')).toBeInTheDocument();
     expect(within(pinned).getByText(/좋아요/).parentElement).toHaveTextContent('좋아요 2');
