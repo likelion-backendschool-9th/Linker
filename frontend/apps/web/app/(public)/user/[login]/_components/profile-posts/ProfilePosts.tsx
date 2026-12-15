@@ -1,19 +1,32 @@
 'use client';
 
+import { HeartBoldIcon } from '@solar-icons/static/bold/heart';
+import { ChatRoundLinearIcon } from '@solar-icons/static/linear/chat-round';
 import Image from 'next/image';
 import Link from 'next/link';
 
 import { PostCard } from '@/app/(public)/feed/_components/post-card/PostCard';
 import { Button } from '@/components/ui/button/Button';
+import { Icon } from '@/components/ui/icon';
 
 import styles from '../profile.module.css';
 import { useProfilePosts } from './hook';
 
-export function ProfilePosts({ login, embedded = false }: { login: string; embedded?: boolean }) {
+type ProfilePostsProps = {
+  login: string;
+  embedded?: boolean;
+  /** Posts the author pinned as featured (Policy "Pinned featured posts"): their card shows "대표" */
+  pinnedPostIds?: number[];
+};
+
+export function ProfilePosts({ login, embedded = false, pinnedPostIds = [] }: ProfilePostsProps) {
   const posts = useProfilePosts(login);
 
   return (
-    <section className={embedded ? styles.embeddedWork : `${styles.section} ${styles.span}`} aria-labelledby="posts-title">
+    <section
+      className={embedded ? styles.embeddedWork : `${styles.section} ${styles.span}`}
+      aria-labelledby="posts-title"
+    >
       <h2 id="posts-title" className={embedded ? 'sr-only' : undefined}>
         작업물
       </h2>
@@ -35,14 +48,34 @@ export function ProfilePosts({ login, embedded = false }: { login: string; embed
           {posts.data.items.map((post) => (
             <li key={post.id}>
               {embedded ? (
-                <Link className={styles.workCard} href={`/posts/${post.id}?from=profile`}>
+                <article className={styles.workCard}>
                   <span className={styles.workCover}>
-                    {post.coverUrl && (
-                      <Image src={post.coverUrl} alt="" fill sizes="164px" />
+                    {post.coverUrl && <Image src={post.coverUrl} alt="" fill sizes="164px" />}
+                    {pinnedPostIds.includes(post.id) && (
+                      <span className={styles.workPin}>대표</span>
                     )}
                   </span>
-                  <span className={styles.workTitle}>{post.intro}</span>
-                </Link>
+                  <div className={styles.workBody}>
+                    <h3 className={styles.workTitle}>
+                      <Link className={styles.workLink} href={`/posts/${post.id}?from=profile`}>
+                        {post.intro}
+                      </Link>
+                    </h3>
+                    {post.excerpt && <p className={styles.workSummary}>{post.excerpt}</p>}
+                  </div>
+                  <p className={styles.workStats}>
+                    <span className={styles.workStat}>
+                      <Icon svg={HeartBoldIcon} className={styles.workStatIcon} />
+                      <span className="sr-only">좋아요 </span>
+                      {post.likeCount}
+                    </span>
+                    <span className={styles.workStat}>
+                      <Icon svg={ChatRoundLinearIcon} className={styles.workStatIcon} />
+                      <span className="sr-only">댓글 </span>
+                      {post.commentCount}
+                    </span>
+                  </p>
+                </article>
               ) : (
                 <PostCard post={post} whyShown={null} from="profile" titleLevel={3} />
               )}

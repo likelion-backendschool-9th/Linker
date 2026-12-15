@@ -39,6 +39,7 @@
   --line-height-board-control: 1.2; /* 14 buttons, menus, column names (Figma text boxes) */
   --line-height-feed: 19px; /* 24 feed card name, counts, time, title and excerpt (Figma) */
   --line-height-chat: 18px; /* 17 bubble text (Figma) */
+  --line-height-profile-work-summary: 18px; /* 04 work card summary, two lines at most (Figma 1179:17057) */
 
   /* Letter spacing */
   --letter-spacing-tight: -0.03em; /* Figma -3%: 24 share drawer search placeholder */

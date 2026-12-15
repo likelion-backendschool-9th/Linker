@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 
 import { apiFetch } from '@/lib/api/api-fetch';
 import { renderWithProviders } from '@/test/render-with-providers';
@@ -44,6 +44,21 @@ describe('profile work sections', () => {
       '/posts/5?from=profile',
     );
     expect(apiFetch).toHaveBeenCalledWith('/api/v1/public/user/octocat/posts');
+  });
+
+  it('shows the featured badge, the summary and the counts on the profile card', async () => {
+    vi.mocked(apiFetch).mockResolvedValue({ items: [post, { ...post, id: 6, excerpt: null }] });
+    renderWithProviders(<ProfilePosts login="octocat" pinnedPostIds={[5]} embedded />);
+
+    const [pinned, plain] = await screen.findAllByRole('article');
+    expect(within(pinned).getByText('대표')).toBeInTheDocument();
+    expect(within(pinned).getByText('프로필에 보이는 작업물 미리보기입니다.')).toBeInTheDocument();
+    expect(within(pinned).getByText(/좋아요/).parentElement).toHaveTextContent('좋아요 2');
+    expect(within(pinned).getByText(/댓글/).parentElement).toHaveTextContent('댓글 1');
+    expect(within(plain).queryByText('대표')).not.toBeInTheDocument();
+    expect(
+      within(plain).queryByText('프로필에 보이는 작업물 미리보기입니다.'),
+    ).not.toBeInTheDocument();
   });
 
   it('shows active and completed teams', async () => {
