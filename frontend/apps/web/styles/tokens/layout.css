@@ -369,7 +369,10 @@
 
   /* Figma 15 values (calendar) */
   --space-calendar-legend: 14px; /* 15 status chips to weekday row */
-  --space-calendar-chip: 10px; /* 15 between status chips */
+  /* Figma 15 chips read "작업 전/진행 중/완료" with 10/8 spacing; the Policy POL-I-3 labels are longer,
+     so 6/6 keeps the four chips and "?" on one line down to 360 */
+  --space-calendar-chip: 6px; /* 15 between status chips, and last chip to "?" */
+  --space-calendar-chip-inline: 6px; /* 15 status chip side padding */
   --space-calendar-sheet-bottom: 40px; /* 15 day sheet bottom padding */
   --space-calendar-date-top: 18px; /* 15 date sheet top padding */
   --space-calendar-date-cta: 35px; /* 15 date wheels to "저장"; also 22 period sheet */

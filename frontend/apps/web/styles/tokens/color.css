@@ -110,12 +110,13 @@
   --color-role-filled: #028714; /* filled headcount "1/1" before "마감" */
 
   /* Page bottom CTA (the fixed button at the foot of a screen, not one inside a sheet). Reuse these
-     for every such CTA: active fill + white label, disabled pale fill + white label. The disabled
-     pair is decorative-low-contrast on purpose (WCAG exempts inactive controls); first used on 20 */
+     for every such CTA: active fill + white label, disabled gray fill + gray label — the same gray
+     pair as the other disabled submits (02, 05, 08, 31). The disabled pair is low contrast on
+     purpose (WCAG exempts inactive controls); first used on 20 */
   --color-cta-bottom: #2563eb; /* active fill: white label 5.17:1 */
   --color-on-cta-bottom: #ffffff;
-  --color-cta-bottom-disabled: #d3e0fb; /* disabled fill */
-  --color-on-cta-bottom-disabled: #ffffff; /* disabled label */
+  --color-cta-bottom-disabled: var(--color-canvas-cool); /* disabled fill */
+  --color-on-cta-bottom-disabled: var(--color-text-unselected); /* disabled label */
 
   /* Danger page bottom CTA (21 "지원 취소 하기", Figma 1095:391): white label 4.6:1 */
   --color-cta-danger: #ed0004;
