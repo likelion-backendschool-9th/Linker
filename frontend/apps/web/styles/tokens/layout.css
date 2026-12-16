@@ -191,10 +191,10 @@
   --size-post-detail-skeleton-login-h: 14px;
   --size-post-detail-skeleton-follow-w: 49px; /* 23 skeleton follow (Figma 1025:1450) */
   --size-post-detail-skeleton-follow-h: 25px;
-  --size-feed-skeleton-card-h: 359px; /* 24 skeleton card shell (Figma 1025:1462) */
-  --size-feed-skeleton-meta-w: 141px; /* 24 skeleton reactions / title (Figma 1025:1466) */
+  --size-feed-skeleton-meta-w: 141px; /* 24 skeleton reactions / title (Figma 1176:15363) */
   --size-feed-skeleton-meta-h: 17px;
-  --size-feed-skeleton-time-w: 50px; /* 24 skeleton relative time (Figma 1025:1464) */
+  --size-feed-skeleton-time-w: 50px; /* 24 skeleton relative time (Figma 1176:15362) */
+  --space-feed-skeleton: 17px; /* 24 skeleton: card to the meta row and between rows (Figma 1220:1139) */
   --size-subscription-skeleton-card-h: 148px; /* 29 skeleton plan card (Figma 1029:1488) */
   --size-subscription-skeleton-line-h: 21px; /* 29 skeleton info rows (Figma 1029:1490) */
   --profile-identity-width: 306px; /* 04 other-member profile summary row (Figma 301:572) */
@@ -304,7 +304,7 @@
   --radius-post-photo-more: 5px; /* 22 "more photos" badge corner (Figma 660:585) */
   /* Figma 24 home feed card (91:105, 92:249) */
   --size-feed-avatar: 42px; /* author photo (rounded square, --radius-card-compact) */
-  --feed-cover-height: 270px; /* cover photo / repo card height */
+  --feed-cover-ratio: 308 / 162; /* cover photo / repo card, width to height (Figma 1176:15154; about 1200×630) */
   --space-feed-card: 35px; /* between feed cards (Figma 785:772 → 785:829) */
   --space-feed-top: 25px; /* "추천 / 팔로잉" tabs to the first card (Figma 785:1211 → 785:772) */
   --control-height-feed-tab: 51px; /* "추천" / "팔로잉" tab (Figma 785:1211) */

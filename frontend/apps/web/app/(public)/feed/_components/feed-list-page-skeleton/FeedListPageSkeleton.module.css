@@ -1,4 +1,4 @@
-/* Figma 999:1219 "24-스켈레톤" — tabs chrome, card/meta bones, write FAB */
+/* Figma 1176:15271 "24-스켈레톤" — tabs chrome, card/meta bones, write FAB */
 
 .feed {
   margin-top: calc(-1 * var(--space-md));
@@ -38,7 +38,7 @@
 
 .panel {
   display: grid;
-  gap: var(--space-md);
+  gap: var(--space-feed-skeleton);
   padding-top: var(--space-feed-top);
 }
 
@@ -62,9 +62,17 @@
   animation: skeleton-shimmer 1.6s ease-in-out infinite;
 }
 
+/* Same height as a loaded card shell, so nothing jumps when the feed arrives: 1px rule + 15 padding
+   each side, the 42 author row, 15 gap, and the cover at --feed-cover-ratio of the inner width.
+   Built from padding because a padding percentage follows the width */
 .card {
   width: 100%;
-  height: var(--size-feed-skeleton-card-h);
+  height: auto;
+  border-radius: var(--radius-control-md);
+  padding-bottom: calc(
+    var(--size-feed-avatar) + var(--space-list-action) * 3 + 2px +
+      (100% - var(--space-list-action) * 2 - 2px) / (var(--feed-cover-ratio))
+  );
 }
 
 .meta {
