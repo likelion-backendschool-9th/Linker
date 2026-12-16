@@ -5,7 +5,7 @@
 }
 
 .block {
-  background-color: var(--color-canvas-soft);
+  background-color: var(--color-skeleton-from);
   animation: pulse 1.6s ease-in-out infinite;
 }
 

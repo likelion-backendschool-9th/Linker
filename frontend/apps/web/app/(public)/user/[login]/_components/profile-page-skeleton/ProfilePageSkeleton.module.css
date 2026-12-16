@@ -22,9 +22,9 @@
   border-radius: var(--radius-full);
   background: linear-gradient(
     90deg,
-    var(--color-skeleton-avatar-from) 0%,
-    var(--color-skeleton-avatar-mid) 50%,
-    var(--color-skeleton-avatar-from) 100%
+    var(--color-skeleton-from) 0%,
+    var(--color-skeleton-mid) 50%,
+    var(--color-skeleton-from) 100%
   );
   background-size: 200% 100%;
   animation: skeleton-shimmer 1.6s ease-in-out infinite;
