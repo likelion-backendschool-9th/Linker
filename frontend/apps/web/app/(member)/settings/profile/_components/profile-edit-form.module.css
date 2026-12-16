@@ -235,7 +235,8 @@
   line-height: normal;
   padding: var(--space-md) calc(var(--space-recruit-field-inline) - 1px);
   padding-bottom: var(--space-xl);
-  resize: vertical;
+  /* The counter sits in the bottom-right corner, where the resize grip would cover it */
+  resize: none;
 }
 
 .sheetForm .field input::placeholder,
@@ -272,6 +273,8 @@
 
 .categoryPickerLabel {
   margin-bottom: var(--space-sm);
+  /* A legend gets 2px side padding from the browser; line it up with the other field labels */
+  padding: 0;
 }
 
 .selectRow {
