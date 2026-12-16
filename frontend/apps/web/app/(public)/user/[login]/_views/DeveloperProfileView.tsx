@@ -151,7 +151,7 @@ export function DeveloperProfileView({
               </button>
             </div>
             {projectTab === 'COMPLETED' ? (
-              <ProfilePosts login={profile.login} embedded />
+              <ProfilePosts login={profile.login} pinnedPostIds={profile.pinnedPostIds} embedded />
             ) : (
               <ProfileTeams login={profile.login} status="ACTIVE" embedded />
             )}
