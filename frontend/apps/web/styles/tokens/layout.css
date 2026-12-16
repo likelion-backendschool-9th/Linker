@@ -318,9 +318,10 @@
   /* Figma 24 comment sheet (374:4092) */
   --sheet-comments-top-gap: 100px; /* sheet max-height = 100dvh minus this */
   --space-comment-sheet: 25px; /* sheet top and bottom padding */
-  /* Figma 24 share drawer (780:584): centered card; search uses --control-height-search */
-  --share-drawer-max-height: 600px; /* card cap; past it only the room list scrolls (no visible bar) */
-  --space-share-drawer-block: 18px; /* card top and bottom padding (sides are --space-md) */
+  /* Figma 24 share drawer (1176:15096): bottom sheet; search uses --control-height-search */
+  --space-share-sheet-block: 20px; /* sheet top and bottom padding (sides are --space-md) */
+  --space-share-search: 15px; /* title row to the room search */
+  --space-share-list: 10px; /* room search to the room list */
   --control-height-share-row: 54px; /* room row */
   --size-share-room-avatar: 30px; /* team / person photo in a room row */
   --control-height-share-copy: 47px; /* "링크 복사하기" button */
