@@ -1,39 +1,46 @@
-/* Figma 24-공유하기 바텀시트 (780:584): a centered white card, 16 from the column edges, at most 600 tall */
-.drawer {
+/* Same dimmed, blurred backdrop as the other Figma bottom sheets (#191f28 32% + blur 6). Doubled
+   class: must win over the shared overlay scrim whatever the CSS load order */
+.scrim.scrim {
+  background-color: var(--color-scrim-team-picker);
+  -webkit-backdrop-filter: var(--blur-scrim);
+  backdrop-filter: var(--blur-scrim);
+}
+
+/* Figma 24-공유하기 바텀시트 (1176:15096): bottom sheet in the app column, top corners 20, 20/16
+   padding (+ the home indicator), list to "링크 복사하기" 20. Past the sheet cap only the list scrolls */
+.sheet {
   position: fixed;
-  top: 50%;
-  right: var(--page-gutter);
-  left: var(--page-gutter);
+  inset: auto 0 0;
   z-index: var(--z-overlay);
   display: flex;
   flex-direction: column;
   gap: var(--space-group);
-  max-width: calc(var(--content-max-width) - 2 * var(--page-gutter));
-  max-height: min(var(--share-drawer-max-height), calc(100dvh - 2 * var(--page-gutter)));
+  max-width: var(--sheet-max-width);
+  max-height: var(--sheet-max-height);
   margin: 0 auto;
-  padding: var(--space-share-drawer-block) var(--space-md);
+  padding: var(--space-share-sheet-block) var(--space-md)
+    calc(var(--space-share-sheet-block) + env(safe-area-inset-bottom));
   background-color: var(--color-canvas);
-  border-radius: var(--radius-card-compact);
-  transform: translateY(-50%);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   outline: none;
-  animation: drawer-in var(--duration-overlay) var(--ease-standard);
+  animation: sheet-in var(--duration-overlay) var(--ease-standard);
 }
 
-/* 제목 / 리스트 (780:585): header block, 4, list — the list takes what is left and scrolls */
+/* 제목 / 리스트 (1176:15097): header block, 10, list — the list takes what is left and scrolls */
 .body {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
-  gap: var(--space-xxs);
+  gap: var(--space-share-list);
   min-height: 0;
 }
 
-/* Title row, 12, search (780:642) */
+/* Title row, 15, search (1176:15098) */
 .top {
   display: flex;
   flex-shrink: 0;
   flex-direction: column;
-  gap: var(--space-sm);
+  gap: var(--space-share-search);
 }
 
 /* 제목 / 닫기 (780:586) */
@@ -123,7 +130,7 @@
   display: none;
 }
 
-/* Frame 1104 (780:653): scrolls inside the 600 cap with no visible scrollbar */
+/* Frame 1104 (1176:15110): scrolls inside the sheet cap with no visible scrollbar */
 .list {
   flex: 1 1 auto;
   min-height: 0;
@@ -255,14 +262,14 @@
   outline-offset: 2px;
 }
 
-@keyframes drawer-in {
+@keyframes sheet-in {
   from {
-    opacity: 0;
+    transform: translateY(100%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .drawer {
+  .sheet {
     animation: none;
   }
 }
