@@ -1,9 +1,12 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { useRouter } from 'next/navigation';
 import { axe } from 'vitest-axe';
 
 import { ApiError } from '@/lib/api/api-error';
 import { apiFetch } from '@/lib/api/api-fetch';
+import { resetOverlayHistory } from '@/lib/navigation/use-overlay';
+import { useToastStore } from '@/stores/toast-store';
 import { renderWithProviders } from '@/test/render-with-providers';
 
 import type { PostComment, PostDetail as Detail } from '../../_lib/post-detail-queries';
@@ -333,4 +336,46 @@ it('lists other posts for the same repo when there are any', async () => {
     'href',
     '/posts/9',
   );
+});
+
+it('says why deleting my post failed, and leaves for the feed when it is already gone', async () => {
+  serve({ ...base, isAuthor: true });
+  const served = fetchMock.getMockImplementation()!;
+  let remove = (): unknown => {
+    throw new ApiError(500, { code: 'INTERNAL_ERROR', message: '잠시 후 다시 시도해 주세요' });
+  };
+  fetchMock.mockImplementation(async (url, init) =>
+    url === '/api/v1/user/posts/1' && init?.method === 'DELETE' ? remove() : served(url, init),
+  );
+  const replace = vi.fn();
+  vi.mocked(useRouter).mockReturnValue({ ...vi.mocked(useRouter)(), replace });
+  useToastStore.setState({ toasts: [] });
+  // Opened from the URL, so closing replaces the param (jsdom's history.back() can't reach nuqs)
+  resetOverlayHistory();
+  const user = userEvent.setup();
+  renderWithProviders(<PostDetail postId="1" />, {
+    viewer: { role: 'developer', login: 'linker' },
+    searchParams: '?overlay=delete-confirm&oid=post',
+  });
+  const dialog = await screen.findByRole('alertdialog', { name: '게시물을 삭제할까요?' });
+  await user.click(within(dialog).getByRole('button', { name: '삭제' }));
+  await waitFor(() =>
+    expect(useToastStore.getState().toasts.at(-1)).toMatchObject({
+      message: '게시물을 삭제하지 못했어요. 잠시 후 다시 시도해 주세요.',
+      tone: 'error',
+    }),
+  );
+  expect(dialog).toBeInTheDocument();
+  expect(replace).not.toHaveBeenCalled();
+
+  // Deleted elsewhere or hidden meanwhile: an info toast and back to the feed
+  remove = () => {
+    throw new ApiError(404, { code: 'NOT_FOUND', message: '삭제되었거나 볼 수 없는 콘텐츠예요' });
+  };
+  await user.click(within(dialog).getByRole('button', { name: '삭제' }));
+  await waitFor(() => expect(replace).toHaveBeenCalledWith('/feed'));
+  expect(useToastStore.getState().toasts.at(-1)).toMatchObject({
+    message: '삭제되었거나 볼 수 없는 콘텐츠예요',
+    tone: 'info',
+  });
 });

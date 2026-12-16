@@ -1,20 +1,10 @@
 import { ApiError } from '@/lib/api/api-error';
-import { isTimeoutError } from '@/lib/api/fetch-with-timeout';
+import { isSharedApiError } from '@/lib/api/handle-api-error';
 
 /**
  * Failure toasts for close / reopen / delete (WBS 4-11, page 20), shared by 20's status section and
  * 21's author menu. Each server branch gets its own copy so the author knows what to fix.
  */
-
-/** Codes the shared handler already answers (sheet, banner or toast): nothing to add */
-const SHARED_CODES = new Set([
-  'PLAN_LIMIT',
-  'RATE_LIMITED',
-  'LOGIN_REQUIRED',
-  'SUSPENDED',
-  'GITHUB_UNAVAILABLE',
-  'DEVELOPER_ONLY',
-]);
 
 const MESSAGES: Record<string, string> = {
   /** reopen: every role is filled */
@@ -31,8 +21,7 @@ export const RECRUIT_STATUS_FAILURE = '처리하지 못했어요. 잠시 후 다
 
 /** Toast copy for a failed close / reopen / delete, or `null` when the shared handler already said it */
 export function recruitStatusErrorMessage(error: unknown): string | null {
-  if (isTimeoutError(error)) return null;
+  if (isSharedApiError(error)) return null;
   if (!(error instanceof ApiError)) return RECRUIT_STATUS_FAILURE;
-  if (SHARED_CODES.has(error.code)) return null;
   return MESSAGES[error.code] ?? RECRUIT_STATUS_FAILURE;
 }
