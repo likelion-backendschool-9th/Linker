@@ -74,6 +74,11 @@
   color: var(--color-text-slate);
 }
 
+/* "N개 작업 완료" always starts its own line, so all four cards break at the same place */
+.statusLine {
+  display: block;
+}
+
 .done {
   color: var(--color-progress-done);
 }

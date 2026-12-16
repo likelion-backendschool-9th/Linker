@@ -31,8 +31,9 @@
   justify-content: space-between;
   gap: var(--space-xs);
   width: 100%;
+  /* Figma 06 row: 14px text line, 10px below it, then the divider (25px in all) */
   min-height: var(--settings-row-height);
-  padding: 0;
+  padding: 0 0 var(--space-row-block);
   border: 0;
   border-bottom: 1px solid var(--color-manage-divider);
   background: transparent;
@@ -45,7 +46,7 @@
   text-decoration: none;
 }
 
-.card > :last-child { border-bottom: 0; min-height: var(--settings-row-final-height); }
+.card > :last-child { border-bottom: 0; min-height: var(--settings-row-final-height); padding-bottom: 0; }
 .rowLabel { margin: 0; color: inherit; font: inherit; }
 .row:is(button, a) {
   position: relative;
@@ -55,7 +56,8 @@
 .row:is(button, a)::before {
   position: absolute;
   z-index: -1;
-  inset: 50% 0 auto;
+  /* Centered on the 14px text line at the top of the row, not on the line plus its bottom padding */
+  inset: calc(var(--settings-row-final-height) / 2) 0 auto;
   height: var(--touch-target-min);
   content: '';
   transform: translateY(-50%);
