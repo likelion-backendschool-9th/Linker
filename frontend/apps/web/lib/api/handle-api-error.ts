@@ -4,6 +4,21 @@ import { toast } from '@/stores/toast-store';
 import { ApiError } from './api-error';
 import { isTimeoutError } from './fetch-with-timeout';
 
+/** Codes `handleApiError` answers itself (sheet, banner or toast); keep in step with its switch */
+const SHARED_CODES = new Set([
+  'LOGIN_REQUIRED',
+  'PLAN_LIMIT',
+  'RATE_LIMITED',
+  'SUSPENDED',
+  'GITHUB_UNAVAILABLE',
+  'DEVELOPER_ONLY',
+]);
+
+/** The shared handler already showed this failure, so the screen adds nothing (blueprint §5-4) */
+export function isSharedApiError(error: unknown): boolean {
+  return isTimeoutError(error) || (error instanceof ApiError && SHARED_CODES.has(error.code));
+}
+
 /**
  * Shared handling of the common failure codes (blueprint §5-4, WBS §1-4). Browser only.
  * Anything else is left to the screen that made the call.

@@ -5,6 +5,7 @@ import { axe } from 'vitest-axe';
 import { ApiError } from '@/lib/api/api-error';
 import { apiFetch } from '@/lib/api/api-fetch';
 import { todayKst } from '@/lib/format/time';
+import { resetOverlayHistory } from '@/lib/navigation/use-overlay';
 import { useToastStore } from '@/stores/toast-store';
 import { renderWithProviders } from '@/test/render-with-providers';
 
@@ -158,6 +159,54 @@ it('swaps the CTA for "지원 취소 하기" once applied, and confirms in the l
   });
   expect(await screen.findByRole('heading', { name: base.title })).toBeVisible();
   expect(screen.queryByRole('button', { name: '지원하기' })).not.toBeInTheDocument();
+});
+
+it('says why a cancel failed: retry stays open on 5xx, NOT_PENDING closes and refreshes', async () => {
+  const applied: Detail = {
+    ...base,
+    myApplication: { id: 4, status: 'PENDING', roleId: 11, teamChatRoomId: null },
+  };
+  let cancel = (): unknown => {
+    throw new ApiError(500, { code: 'INTERNAL_ERROR', message: '잠시 후 다시 시도해 주세요' });
+  };
+  fetchMock.mockImplementation(async (url, init) => {
+    if (url === '/api/v1/public/recruits/1') return applied;
+    if (url === '/api/v1/user/me/applications/4' && init?.method === 'DELETE') return cancel();
+    return undefined;
+  });
+  // Opened from the URL, so closing replaces the param (jsdom's history.back() can't reach nuqs)
+  resetOverlayHistory();
+  const user = userEvent.setup();
+  renderWithProviders(<RecruitDetail recruitId="1" />, {
+    viewer: { role: 'developer', login: 'developer' },
+    searchParams: '?overlay=application-cancel&oid=4',
+  });
+  const dialog = await screen.findByRole('alertdialog', { name: '지원 취소' });
+  await user.click(within(dialog).getByRole('button', { name: '취소하기' }));
+  await waitFor(() =>
+    expect(useToastStore.getState().toasts.at(-1)).toMatchObject({
+      message: '지원을 취소하지 못했어요. 잠시 후 다시 시도해 주세요.',
+      tone: 'error',
+    }),
+  );
+  expect(dialog).toBeInTheDocument();
+
+  // Accepted meanwhile: an info toast, the confirm closes and the post is fetched again
+  const detailCalls = () =>
+    fetchMock.mock.calls.filter(([url]) => url === '/api/v1/public/recruits/1').length;
+  const before = detailCalls();
+  cancel = () => {
+    throw new ApiError(409, { code: 'NOT_PENDING', message: '검토 중인 지원만 취소할 수 있어요' });
+  };
+  await user.click(within(dialog).getByRole('button', { name: '취소하기' }));
+  await waitFor(() =>
+    expect(screen.queryByRole('alertdialog', { name: '지원 취소' })).not.toBeInTheDocument(),
+  );
+  expect(useToastStore.getState().toasts.at(-1)).toMatchObject({
+    message: '검토 중인 지원만 취소할 수 있어요',
+    tone: 'info',
+  });
+  await waitFor(() => expect(detailCalls()).toBeGreaterThan(before));
 });
 
 it('shows no bottom CTA to someone already on the team (not the author)', async () => {
