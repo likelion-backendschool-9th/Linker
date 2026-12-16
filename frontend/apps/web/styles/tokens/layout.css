@@ -40,6 +40,10 @@
   --space-profile-badge-block: 2px; /* P04 status badge vertical padding (Figma 116:427) */
   --space-profile-count: 2px; /* P04 "팔로워" / "팔로잉" label to its count (Figma 116:519) */
   --space-profile-work: 15px; /* P04 feed: tabs to the first work card and between cards (Figma 116:427) */
+  --space-profile-work-card: 10px; /* P04 work card: cover, text and counts apart; also its bottom padding (Figma 1179:17044) */
+  --space-profile-work-text: 2px; /* P04 work card: title, summary and counts inset from the cover edge (Figma 1179:17055) */
+  --space-profile-work-pin: 6px; /* P04 "대표" badge: offset from the cover corner and its side padding (Figma 1179:17046) */
+  --space-profile-work-stat-icon: 3px; /* P04 work card: like/comment icon to its count (Figma 1179:17072) */
   --space-tab-icon-gap: 6px; /* bottom GNB: gap between a tab's icon and its label (Figma itemSpacing) */
   /* Figma 07 values off the 4px grid */
   --space-row-inline: 5px; /* compact list row side padding, title to meta */
@@ -198,7 +202,9 @@
   --radius-profile-follow: 5px; /* 04 "팔로우/팔로잉" button (Figma 301:1033) */
   --border-width-profile-tabs: 2px; /* 04 line above the project tabs (Figma 121:1185) */
   --radius-profile-badge: 2px; /* 04 status badge (Figma 123:1410) */
-  --radius-profile-work-cover: 5px; /* 04 work card cover (Figma 123:1415) */
+  --radius-profile-work-cover: 6px; /* 04 work card cover (Figma 1179:17045) */
+  --size-profile-work-pin-h: 20px; /* 04 work card "대표" badge height (Figma 1179:17046) */
+  --icon-size-profile-work-stat: 12px; /* 04 work card like/comment icons (Figma 1179:17073) */
   --avatar-size-block-user: 40px; /* 06 settings blocked-user row */
   --icon-size-block-remove: 22px; /* 06 settings blocked-user removal control */
   --radio-size: 20px;
