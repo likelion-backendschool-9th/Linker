@@ -4,9 +4,16 @@
   gap: var(--space-sm);
 }
 
+/* Same look as the page skeletons: flat #edeff2 with a narrow white band sweeping across */
 .block {
-  background-color: var(--color-canvas-soft);
-  animation: pulse 1.6s ease-in-out infinite;
+  background: linear-gradient(
+    90deg,
+    var(--color-skeleton-from) 40%,
+    var(--color-skeleton-mid) 50%,
+    var(--color-skeleton-from) 60%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
 }
 
 .card {
@@ -19,8 +26,19 @@
   border-radius: var(--radius-full);
 }
 
-@keyframes pulse {
-  50% {
-    opacity: 0.5;
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block {
+    animation: none;
+    background: var(--color-skeleton-from);
   }
 }

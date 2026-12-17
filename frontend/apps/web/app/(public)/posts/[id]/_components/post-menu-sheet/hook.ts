@@ -6,6 +6,8 @@ import { useRouter } from 'next/navigation';
 
 import { useRequireLogin } from '@/features/auth/use-require-login';
 import { reportTargetId } from '@/features/report/report-target';
+import { ApiError } from '@/lib/api/api-error';
+import { isSharedApiError } from '@/lib/api/handle-api-error';
 import { useViewer } from '@/lib/auth/viewer-context';
 import { useOverlay } from '@/lib/navigation/use-overlay';
 import { toast } from '@/stores/toast-store';
@@ -50,6 +52,24 @@ export function usePostDeleteDialog(post: PostDetail) {
       toast('게시물을 삭제했어요.');
       await deleteDialog.closeAnd(() => router.replace('/feed'));
       await client.invalidateQueries({ queryKey: ['posts'] });
+    },
+    // The server copy for each branch (403 not mine, 404 gone)
+    onError: async (error) => {
+      if (isSharedApiError(error)) return;
+      if (error instanceof ApiError && error.code === 'NOT_FOUND') {
+        // Already deleted, or hidden by review or a block: nothing left here, so back to the feed
+        toast(error.message, { tone: 'info' });
+        await deleteDialog.closeAnd(() => router.replace('/feed'));
+        await client.invalidateQueries({ queryKey: ['posts'] });
+        return;
+      }
+      if (error instanceof ApiError && error.status < 500) {
+        deleteDialog.close();
+        toast(error.message, { tone: 'error' });
+        return;
+      }
+      // 5xx or no answer: the confirm stays open, so "삭제" can be pressed again
+      toast('게시물을 삭제하지 못했어요. 잠시 후 다시 시도해 주세요.', { tone: 'error' });
     },
   });
 

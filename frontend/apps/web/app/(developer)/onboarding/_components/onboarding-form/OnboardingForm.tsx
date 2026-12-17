@@ -86,25 +86,28 @@ export function OnboardingForm({
   return (
     <div className={styles.screen}>
       <SkipLink />
-      <header className={headerStyles.header}>
-        <div className={headerStyles.inner}>
-          {complete ? null : step === 'AGREEMENTS' ? (
-            <BackButton fallbackHref="/feed" />
-          ) : (
-            <button
-              type="button"
-              className={headerStyles.iconButton}
-              onClick={step === 'EMAIL' ? () => setStep('AGREEMENTS') : goBackFromProfile}
-            >
-              <ArrowLeft aria-hidden className={headerStyles.backIcon} />
-              <span className="sr-only">뒤로</span>
-            </button>
-          )}
-          <h1 id="page-title" className={headerStyles.title}>
-            {title}
-          </h1>
-        </div>
-      </header>
+      {/* Same stack top bar as StackHeader (Figma 364:1884); the back action depends on the step */}
+      <div className={`${headerStyles.chrome} ${headerStyles.chromeStack}`}>
+        <header className={headerStyles.header}>
+          <div className={`${headerStyles.inner} ${headerStyles.innerStack}`}>
+            {complete ? null : step === 'AGREEMENTS' ? (
+              <BackButton fallbackHref="/feed" />
+            ) : (
+              <button
+                type="button"
+                className={headerStyles.iconButton}
+                onClick={step === 'EMAIL' ? () => setStep('AGREEMENTS') : goBackFromProfile}
+              >
+                <ArrowLeft aria-hidden className={headerStyles.backIcon} />
+                <span className="sr-only">뒤로</span>
+              </button>
+            )}
+            <h1 id="page-title" className={`${headerStyles.title} ${headerStyles.titleStack}`}>
+              {title}
+            </h1>
+          </div>
+        </header>
+      </div>
       <main id="main" tabIndex={-1} aria-labelledby="page-title" className={styles.main}>
         <StatusBanners />
         {complete ? (

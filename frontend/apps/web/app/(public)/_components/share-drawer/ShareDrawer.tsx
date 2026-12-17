@@ -1,6 +1,6 @@
 'use client';
 
-// overlay: the paper-plane icon on a feed card (24) or a post detail (23) opens "공유하기" (Figma 780:584)
+// overlay: the paper-plane icon on a feed card (24) or a post detail (23) opens "공유하기" (Figma 1176:15096)
 import { MagnifierLinearIcon } from '@solar-icons/static/linear/magnifier';
 import { X } from 'lucide-react';
 import Image from 'next/image';
@@ -16,8 +16,8 @@ import { useCopyPostLink, useShareChoice, useShareDrawer } from './hook';
 import styles from './ShareDrawer.module.css';
 
 /**
- * Centered card (max 600 tall): title + ×, room search, my chat rooms (most recent first, team rooms
- * marked "팀") each with its own "공유하기", and "링크 복사하기" at the bottom. Only the list scrolls.
+ * Bottom sheet: title + ×, room search, my chat rooms (most recent first, team rooms marked "팀") each
+ * with its own "공유하기", and "링크 복사하기" at the bottom. Past the sheet cap only the list scrolls.
  */
 export function ShareDrawer() {
   const { overlay, postId, rooms, search, setSearch, suspended } = useShareDrawer();
@@ -26,9 +26,9 @@ export function ShareDrawer() {
   return (
     <Dialog.Root open={overlay.isOpen} onOpenChange={overlay.onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className={overlayStyles.scrim} />
-        <Dialog.Content className={styles.drawer}>
-          {/* Title / search / list — Figma 780:585 */}
+        <Dialog.Overlay className={`${overlayStyles.scrim} ${styles.scrim}`} />
+        <Dialog.Content className={styles.sheet}>
+          {/* Title / search / list — Figma 1176:15097 */}
           <div className={styles.body}>
             <div className={styles.top}>
               <div className={styles.header}>

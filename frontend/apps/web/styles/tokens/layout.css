@@ -40,6 +40,10 @@
   --space-profile-badge-block: 2px; /* P04 status badge vertical padding (Figma 116:427) */
   --space-profile-count: 2px; /* P04 "팔로워" / "팔로잉" label to its count (Figma 116:519) */
   --space-profile-work: 15px; /* P04 feed: tabs to the first work card and between cards (Figma 116:427) */
+  --space-profile-work-card: 10px; /* P04 work card: cover, text and counts apart; also its bottom padding (Figma 1179:17044) */
+  --space-profile-work-text: 2px; /* P04 work card: title, summary and counts inset from the cover edge (Figma 1179:17055) */
+  --space-profile-work-pin: 6px; /* P04 "대표" badge: offset from the cover corner and its side padding (Figma 1179:17046) */
+  --space-profile-work-stat-icon: 3px; /* P04 work card: like/comment icon to its count (Figma 1179:17072) */
   --space-tab-icon-gap: 6px; /* bottom GNB: gap between a tab's icon and its label (Figma itemSpacing) */
   /* Figma 07 values off the 4px grid */
   --space-row-inline: 5px; /* compact list row side padding, title to meta */
@@ -187,10 +191,10 @@
   --size-post-detail-skeleton-login-h: 14px;
   --size-post-detail-skeleton-follow-w: 49px; /* 23 skeleton follow (Figma 1025:1450) */
   --size-post-detail-skeleton-follow-h: 25px;
-  --size-feed-skeleton-card-h: 359px; /* 24 skeleton card shell (Figma 1025:1462) */
-  --size-feed-skeleton-meta-w: 141px; /* 24 skeleton reactions / title (Figma 1025:1466) */
+  --size-feed-skeleton-meta-w: 141px; /* 24 skeleton reactions / title (Figma 1176:15363) */
   --size-feed-skeleton-meta-h: 17px;
-  --size-feed-skeleton-time-w: 50px; /* 24 skeleton relative time (Figma 1025:1464) */
+  --size-feed-skeleton-time-w: 50px; /* 24 skeleton relative time (Figma 1176:15362) */
+  --space-feed-skeleton: 17px; /* 24 skeleton: card to the meta row and between rows (Figma 1220:1139) */
   --size-subscription-skeleton-card-h: 148px; /* 29 skeleton plan card (Figma 1029:1488) */
   --size-subscription-skeleton-line-h: 21px; /* 29 skeleton info rows (Figma 1029:1490) */
   --profile-identity-width: 306px; /* 04 other-member profile summary row (Figma 301:572) */
@@ -198,7 +202,9 @@
   --radius-profile-follow: 5px; /* 04 "팔로우/팔로잉" button (Figma 301:1033) */
   --border-width-profile-tabs: 2px; /* 04 line above the project tabs (Figma 121:1185) */
   --radius-profile-badge: 2px; /* 04 status badge (Figma 123:1410) */
-  --radius-profile-work-cover: 5px; /* 04 work card cover (Figma 123:1415) */
+  --radius-profile-work-cover: 6px; /* 04 work card cover (Figma 1179:17045) */
+  --size-profile-work-pin-h: 20px; /* 04 work card "대표" badge height (Figma 1179:17046) */
+  --icon-size-profile-work-stat: 12px; /* 04 work card like/comment icons (Figma 1179:17073) */
   --avatar-size-block-user: 40px; /* 06 settings blocked-user row */
   --icon-size-block-remove: 22px; /* 06 settings blocked-user removal control */
   --radio-size: 20px;
@@ -298,7 +304,7 @@
   --radius-post-photo-more: 5px; /* 22 "more photos" badge corner (Figma 660:585) */
   /* Figma 24 home feed card (91:105, 92:249) */
   --size-feed-avatar: 42px; /* author photo (rounded square, --radius-card-compact) */
-  --feed-cover-height: 270px; /* cover photo / repo card height */
+  --feed-cover-ratio: 308 / 162; /* cover photo / repo card, width to height (Figma 1176:15154; about 1200×630) */
   --space-feed-card: 35px; /* between feed cards (Figma 785:772 → 785:829) */
   --space-feed-top: 25px; /* "추천 / 팔로잉" tabs to the first card (Figma 785:1211 → 785:772) */
   --control-height-feed-tab: 51px; /* "추천" / "팔로잉" tab (Figma 785:1211) */
@@ -312,9 +318,10 @@
   /* Figma 24 comment sheet (374:4092) */
   --sheet-comments-top-gap: 100px; /* sheet max-height = 100dvh minus this */
   --space-comment-sheet: 25px; /* sheet top and bottom padding */
-  /* Figma 24 share drawer (780:584): centered card; search uses --control-height-search */
-  --share-drawer-max-height: 600px; /* card cap; past it only the room list scrolls (no visible bar) */
-  --space-share-drawer-block: 18px; /* card top and bottom padding (sides are --space-md) */
+  /* Figma 24 share drawer (1176:15096): bottom sheet; search uses --control-height-search */
+  --space-share-sheet-block: 20px; /* sheet top and bottom padding (sides are --space-md) */
+  --space-share-search: 15px; /* title row to the room search */
+  --space-share-list: 10px; /* room search to the room list */
   --control-height-share-row: 54px; /* room row */
   --size-share-room-avatar: 30px; /* team / person photo in a room row */
   --control-height-share-copy: 47px; /* "링크 복사하기" button */
@@ -362,7 +369,10 @@
 
   /* Figma 15 values (calendar) */
   --space-calendar-legend: 14px; /* 15 status chips to weekday row */
-  --space-calendar-chip: 10px; /* 15 between status chips */
+  /* Figma 15 chips read "작업 전/진행 중/완료" with 10/8 spacing; the Policy POL-I-3 labels are longer,
+     so 6/6 keeps the four chips and "?" on one line down to 360 */
+  --space-calendar-chip: 6px; /* 15 between status chips, and last chip to "?" */
+  --space-calendar-chip-inline: 6px; /* 15 status chip side padding */
   --space-calendar-sheet-bottom: 40px; /* 15 day sheet bottom padding */
   --space-calendar-date-top: 18px; /* 15 date sheet top padding */
   --space-calendar-date-cta: 35px; /* 15 date wheels to "저장"; also 22 period sheet */

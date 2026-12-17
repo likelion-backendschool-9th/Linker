@@ -11,7 +11,7 @@ const TABS = [
   { key: 'following', label: '팔로잉' },
 ] as const;
 
-/** Figma 999:1219 "24-스켈레톤" — 추천/팔로잉 tabs, card/meta bones, write FAB. */
+/** Figma 1176:15271 "24-스켈레톤" — 추천/팔로잉 tabs, card/meta bones, write FAB. */
 export function FeedListPageSkeleton() {
   useLoaderPresence();
 

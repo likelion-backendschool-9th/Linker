@@ -17,10 +17,9 @@
   /* Surface */
   --color-canvas: #ffffff; /* page and card background */
   --color-canvas-soft: #f3f3f3; /* nav pill, featured card, FAQ row, toggle track */
-  --color-skeleton-from: #cfcfcf; /* page skeleton bar ends (Figma N-스켈레톤) */
-  --color-skeleton-mid: #747474; /* page skeleton bar midpoint shimmer */
-  --color-skeleton-avatar-from: #d9d9d9; /* page skeleton avatar ends (Figma 4-스켈레톤) */
-  --color-skeleton-avatar-mid: #737373; /* page skeleton avatar midpoint shimmer */
+  --color-skeleton-from: #edeff2; /* skeleton bones and avatars, flat light gray (Figma 수정본 N-스켈레톤) */
+  --color-skeleton-mid: var(--color-canvas); /* narrow band (stops 40–60%), bones stay flat */
+  --color-skeleton-team: #e5e7eb; /* 11 issue list and 14 board skeleton bones, one step darker (Figma 1176:7868, 1176:8249) */
   --color-field: #f0f0f0; /* input fill */
   --color-header-bg: rgb(
     255 255 255 / 0.8
@@ -110,12 +109,13 @@
   --color-role-filled: #028714; /* filled headcount "1/1" before "마감" */
 
   /* Page bottom CTA (the fixed button at the foot of a screen, not one inside a sheet). Reuse these
-     for every such CTA: active fill + white label, disabled pale fill + white label. The disabled
-     pair is decorative-low-contrast on purpose (WCAG exempts inactive controls); first used on 20 */
+     for every such CTA: active fill + white label, disabled gray fill + gray label — the same gray
+     pair as the other disabled submits (02, 05, 08, 31). The disabled pair is low contrast on
+     purpose (WCAG exempts inactive controls); first used on 20 */
   --color-cta-bottom: #2563eb; /* active fill: white label 5.17:1 */
   --color-on-cta-bottom: #ffffff;
-  --color-cta-bottom-disabled: #d3e0fb; /* disabled fill */
-  --color-on-cta-bottom-disabled: #ffffff; /* disabled label */
+  --color-cta-bottom-disabled: var(--color-canvas-cool); /* disabled fill */
+  --color-on-cta-bottom-disabled: var(--color-text-unselected); /* disabled label */
 
   /* Danger page bottom CTA (21 "지원 취소 하기", Figma 1095:391): white label 4.6:1 */
   --color-cta-danger: #ed0004;
@@ -129,8 +129,9 @@
   --color-text-disabled-cool: #b2b7c3; /* already-posted repo name / unselected check */
 
   /* 24 home feed (Figma 91:105 / 92:181): card shell + reaction icons */
-  --color-feed-card: #f6f6f6;
-  --color-feed-follow: #e7e7e7; /* follow chip on card (Figma 785:780) */
+  --color-feed-card: #f0f0f0; /* post card shell (Figma 24 수정본 1176:15146) */
+  --color-feed-follow: #dedede; /* "팔로우" chip on the card shell (Figma 1176:15153) */
+  --color-on-feed-follow: #374151; /* "팔로우" label: 7.6:1 on --color-feed-follow */
   --color-job-status-off: #b2b7c3; /* card "구직 안 함" (owner's choice; 1.9:1 on the #f6f6f6 shell — supplementary text) */
   --color-reaction-liked: #ff3040;
   --color-icon-ink: #3c3c3c;
@@ -205,6 +206,8 @@
   --color-toast-persistent: #ed8e00; /* persistent toast dot (Figma 877:408) */
   --color-profile-github-quiet: #f2f3f8; /* 04 "GitHub" button on someone else's profile (Figma 301:629) */
   --color-profile-work-cover: #f4f4f4; /* 04 work card cover before its image loads (Figma 123:1415) */
+  --color-profile-work-pin: #2563eb; /* 04 work card "대표" badge fill: white label 5.17:1 (Figma 1179:17046) */
+  --color-profile-work-stat: #6b7280; /* 04 work card like/comment icon and count: 4.83:1. Figma #98a3b4 (2.55:1) has no page decision to keep it */
   --color-github-mark-original: #24292f; /* 09 Social Icons Github Original fill */
   --color-team-delete-fill: #fce6e6; /* 09 owner "팀 삭제" CTA fill: Figma 695:1525 #e000001a over white, opaque because the CTA is pinned over scrolling content */
   --color-comment-placeholder: #aab0ba; /* comment input placeholder. Low contrast: 2.0:1 on #f3f4f6 */

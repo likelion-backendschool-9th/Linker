@@ -5,7 +5,7 @@
   min-width: 0;
 }
 
-/* Author + cover shell (Figma 92:181): pad 15, gap 15, r14, #f6f6f6 with a #f2f2f2 rule */
+/* Author + cover shell (Figma 1176:15146): pad 15, gap 15, r14, #f0f0f0 with a #f2f2f2 rule */
 .shell {
   display: grid;
   gap: var(--space-list-action);
@@ -79,7 +79,7 @@
   text-overflow: ellipsis;
 }
 
-/* Follow chip — Figma 785:780 "팔로우" (#111827 on #e7e7e7) and "팔로잉" (#2563eb / white):
+/* Follow chip — Figma 1176:15153 "팔로우" (#374151 on #dedede) and "팔로잉" (#2563eb / white):
    29 high, 6/8 padding, r6, 14 medium */
 .follow,
 .following {
@@ -92,7 +92,7 @@
   font-size: var(--font-size-caption);
   font-weight: var(--font-weight-medium);
   line-height: normal;
-  color: var(--color-text-title-cool);
+  color: var(--color-on-feed-follow);
   white-space: nowrap;
   background-color: var(--color-feed-follow);
   border: 0;
@@ -104,12 +104,13 @@
   background-color: var(--color-cta-cool);
 }
 
-/* Cover — Figma 92:187: full shell width, 270 high, r12 */
+/* Cover — Figma 1176:15154: full shell width at 308:162 (a 1200×640 README image loses only a few
+   px top and bottom), r12. A ratio, not a fixed height, so every screen width crops the same way */
 .cover {
   position: relative;
   display: block;
   width: 100%;
-  height: var(--feed-cover-height);
+  aspect-ratio: var(--feed-cover-ratio);
   overflow: hidden;
   background-color: var(--color-canvas-soft);
   border-radius: var(--radius-card-compact);

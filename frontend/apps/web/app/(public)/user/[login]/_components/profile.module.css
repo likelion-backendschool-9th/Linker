@@ -441,6 +441,8 @@
   position: relative;
   min-width: 0;
   margin-top: var(--space-xxs);
+  /* Keeps the max-content measuring list from widening the page (chips are not focusable). */
+  overflow: clip;
 }
 
 .stackRow {
@@ -613,12 +615,15 @@
   grid-column: 1 / -1;
 }
 
-/* Work card — Figma 123:1406: 8 padding, r8; cover 148x123 (r5), then the title. Height follows the
-   content (no fixed square), so every side keeps the same 8 padding at any column width */
+/* Work card — Figma 1179:17044: 8 padding (10 at the bottom), r8; cover 148x96 (r6), then the title.
+   Post cards add a two-line summary and like/comment counts; team cards stop at the title. Cards in a
+   row stretch to the same height and the counts sit at the bottom */
 .workCard {
+  position: relative;
   display: flex;
   flex-direction: column;
-  padding: var(--space-xs);
+  gap: var(--space-profile-work-card);
+  padding: var(--space-xs) var(--space-xs) var(--space-profile-work-card);
   color: var(--color-text-heading);
   text-decoration: none;
   background: var(--color-canvas);
@@ -630,9 +635,7 @@
   position: relative;
   display: block;
   flex-shrink: 0;
-  /* Same as the card padding, so the title sits as far below the cover as the card edge */
-  margin-bottom: var(--space-xs);
-  aspect-ratio: 148 / 123;
+  aspect-ratio: 148 / 96;
   overflow: hidden;
   background: var(--color-profile-work-cover);
   border-radius: var(--radius-profile-work-cover);
@@ -642,15 +645,104 @@
   object-fit: cover;
 }
 
-/* Title — Figma 123:1417: 12 medium black */
-.workTitle {
-  overflow: hidden;
-  color: var(--color-text-black);
+/* "대표" — Figma 1179:17046: 12 semibold white on blue, r4, 6 in from the cover corner */
+.workPin {
+  position: absolute;
+  top: var(--space-profile-work-pin);
+  left: var(--space-profile-work-pin);
+  display: inline-flex;
+  align-items: center;
+  height: var(--size-profile-work-pin-h);
+  padding-inline: var(--space-profile-work-pin);
+  color: var(--color-on-primary);
   font-size: var(--font-size-micro);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-semibold);
+  line-height: normal;
+  background: var(--color-profile-work-pin);
+  border-radius: var(--radius-xxs);
+}
+
+.workBody {
+  display: grid;
+  gap: var(--space-xxs);
+  padding-inline: var(--space-profile-work-text);
+}
+
+/* Title — Figma 1179:17056: 14 semibold, one line */
+.workTitle {
+  margin: 0;
+  overflow: hidden;
+  color: var(--color-text-title-cool);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-semibold);
   line-height: normal;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* Team cards have no body wrapper, so the title takes the inset itself */
+.workCard > .workTitle {
+  padding-inline: var(--space-profile-work-text);
+}
+
+/* The title link stretches over the card, so a tap anywhere opens the post; the focus ring moves to the card */
+.workLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.workLink::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  border-radius: var(--radius-xs);
+}
+
+.workLink:focus-visible {
+  outline: none;
+}
+
+.workCard:has(.workLink:focus-visible) {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Summary — Figma 1179:17057: 12 regular, 18 line, two lines at most and "…" past that */
+.workSummary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  margin: 0;
+  overflow: hidden;
+  color: var(--color-text-slate);
+  font-size: var(--font-size-micro);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-profile-work-summary);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* Like/comment counts — Figma 1179:17071: 12 icons, 3 to the count, 8 between the pairs */
+.workStats {
+  display: flex;
+  gap: var(--space-xs);
+  margin: auto 0 0;
+  padding-inline: var(--space-profile-work-text);
+  color: var(--color-profile-work-stat);
+  font-size: var(--font-size-micro);
+  font-weight: var(--font-weight-regular);
+  line-height: normal;
+}
+
+.workStat {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-profile-work-stat-icon);
+}
+
+.workStatIcon {
+  --icon-box-size: var(--icon-size-profile-work-stat);
 }
 
 /* Chat FAB — Figma 365:246: 40 circle #2e2e2e with a #383838 rim and soft glow, white Solar
