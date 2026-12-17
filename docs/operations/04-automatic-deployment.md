@@ -5,13 +5,38 @@
 ## 팀원이 배포할 때
 
 1. 작업 PR을 `dev`에 병합하고 검증한다.
-2. 배포할 내용을 `dev → main` PR로 올린다.
-3. CI 통과·검토 후 병합한다. 이때 실제 서버 배포가 시작된다.
+2. `dev`에서 `main`으로 PR을 연다(base `main`, compare `dev`). 별도 병합 브랜치는 만들지 않는다.
+   - 제목: `chore: dev 작업을 main에 병합`
+   - 본문: 이번에 나가는 PR 목록(`git log --first-parent --format=%s origin/main..origin/dev`), DB 마이그레이션·`compose.prod.yml`·`deploy/`·워크플로 변경 여부. 되돌리기 어려운 마이그레이션이 있으면 머지 전에 DB를 백업한다.
+3. CI 통과·검토 후 **Create a merge commit**으로 병합한다(squash 금지). 이때 실제 서버 배포가 시작된다.
+   - PR은 `dev`를 그대로 따라간다. 병합 직전 PR의 커밋 목록이 곧 배포될 내용이다.
 4. GitHub **Actions → Deploy**의 `test → images → deploy`가 모두 초록색인지 확인한다.
 5. https://linker.newlecture.com/ 에서 변경 화면을 확인한다.
 
 **서버는 계속 켜둔다.** 수동 `git pull`·빌드·Compose 재실행은 필요 없다. `dev` 병합만으로는 배포되지 않는다.
 재실행은 **Actions → Deploy → Run workflow → main**에서 한다. `dev` 브랜치는 삭제하지 않는다.
+급한 수정도 작업 브랜치 → `dev` → `main` 순서로 보낸다. `main`에는 `dev`에서 연 PR만 받는다(`pr-rules`가 검사).
+
+## dev → main은 머지 커밋으로 병합한다
+
+| 병합 | 방식 | 이유 |
+| --- | --- | --- |
+| 작업 브랜치 → `dev` | Squash | PR 하나가 `dev`의 커밋 하나가 된다. PR 제목이 커밋 메시지다 |
+| `dev` → `main` | Merge commit | `main`이 `dev` 이력을 그대로 품어 다음 PR도 `dev`에서 바로 열 수 있다 |
+
+`dev → main`을 squash로 병합하던 동안에는 `main`에 `dev` 이력이 남지 않아 두 브랜치가 계속 갈라졌다. 그래서 매번 `dev`에서 병합 브랜치를 만들고 `git merge -s ours origin/main`으로 이력만 잇는 우회가 필요했고, 다음 문제가 생겼다.
+
+- 병합 브랜치를 만든 뒤 `dev`에 들어간 작업이 빠졌다(#423에서 #421·#422 누락 → #424).
+- `-s ours`는 `main` 쪽 내용을 버린다. `main`에 직접 들어간 변경(#409)이 다음 배포에서 사라질 뻔했다(#411에서 따로 보존).
+- `dev`의 옛 커밋 전체가 매번 PR에 섞여, 규칙 도입(#245) 전 커밋의 에이전트 표시 때문에 `pr-rules`가 항상 실패했다.
+
+머지 커밋으로 바꾸면 `main..dev`가 이번에 나갈 커밋만 가리키므로 세 문제가 함께 없어진다.
+
+### 한 번만 하는 전환
+
+1. 저장소 관리자가 [저장소 초기 설정](./01-setup.md) 2번(Allow merge commits)과 4번(브랜치별 병합 방식, `main`의 최신 브랜치 요구 해제)을 적용한다.
+2. `-s ours`로 이력을 이은 마지막 병합 PR(#433)을 **Create a merge commit**으로 병합한다. 이 병합으로 `main`에 `dev` 이력이 들어간다. 이 PR의 `pr-rules` 실패(옛 커밋의 에이전트 표시, 병합 브랜치 이름)는 마지막이며 필수 검사가 아니라 병합을 막지 않는다.
+3. 다음 배포부터 위 "팀원이 배포할 때" 순서를 따른다. 전환 뒤에는 `pr-rules`도 통과하므로 `main` 룰셋의 필수 검사에 추가할 수 있다.
 
 ## 자동으로 수행되는 작업
 
