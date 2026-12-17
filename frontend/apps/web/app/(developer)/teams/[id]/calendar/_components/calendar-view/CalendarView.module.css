@@ -37,7 +37,7 @@
   outline-offset: 2px;
 }
 
-/* Status chips + "?" in one row: the "?" follows the last chip 10px away (Figma 234:219, auto layout gap 10) */
+/* Status chips + "?" in one row (Figma 234:219): the "?" follows the last chip one chip gap away */
 .legend {
   position: relative;
   display: flex;
@@ -60,7 +60,7 @@
   align-items: center;
   gap: var(--space-board-control-icon);
   height: var(--control-height-calendar-chip);
-  padding: 0 var(--space-xs);
+  padding: 0 var(--space-calendar-chip-inline);
   font-size: var(--font-size-caption);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-board-control);

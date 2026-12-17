@@ -79,7 +79,7 @@ export function IssueProgress({ teamId, flex }: IssueProgressProps) {
                   />
                   <p className={styles.text}>
                     {total}개의 이슈 중{' '}
-                    <span className={styles[card.tone]}>
+                    <span className={`${styles.statusLine} ${styles[card.tone]}`}>
                       {counts[status]}개 {card.word}
                     </span>
                   </p>
