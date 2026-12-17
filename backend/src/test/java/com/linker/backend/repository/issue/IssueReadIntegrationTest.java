@@ -2184,7 +2184,12 @@ class IssueReadIntegrationTest {
   }
 
   private void makeDue(long id) {
-    jdbc.update("UPDATE issue_sync_jobs SET next_retry_at=now()-interval '20 days' WHERE id=?", id);
+    // The retry worker compares with the test clock (CALENDAR_NOW), not the database now(),
+    // so a now()-based value stops being due once the real date passes the fixed clock
+    jdbc.update(
+        "UPDATE issue_sync_jobs SET next_retry_at=? WHERE id=?",
+        java.sql.Timestamp.from(CALENDAR_NOW.get().minus(Duration.ofDays(20))),
+        id);
     creation.retryDue();
   }
 
