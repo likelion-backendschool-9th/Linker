@@ -54,15 +54,16 @@ CLI 없으면 레포 → Issues → Labels → New label 에서 수동 생성
 
 **Settings → General → Pull Requests**
 
-- [ ] **Allow merge commits** — 체크 해제 (dev → main도 squash면)
-- [x] **Allow squash merging** — 체크
+- [x] **Allow merge commits** — 체크 (dev → main 전용)
+  - Default commit message: **Pull request title** (main 이력이 `chore: dev 작업을 main에 병합 (#번호)`로 남음)
+- [x] **Allow squash merging** — 체크 (작업 브랜치 → dev 전용)
   - Default commit message: **Pull request title** 추천
 - [ ] **Allow rebase merging** — 체크 해제
 - [x] **Always suggest updating pull request branches** — 체크
 - [x] **Automatically delete head branches** — 체크
 
-> dev → main을 merge commit으로 하기로 했으면 Allow merge commits도 켜두고,
-> **feat → dev는 squash, dev → main은 merge commit** 으로 팀 규칙 정하기
+> **작업 브랜치 → dev는 squash, dev → main은 merge commit.** 브랜치별 허용 방식은 4번 룰셋에서 강제한다.
+> 이유와 전환 순서는 [자동 배포](./04-automatic-deployment.md#dev--main은-머지-커밋으로-병합한다) 참고
 
 ### Automatically delete head branches 동작
 - PR 머지되면 해당 feat 브랜치 원격에서 자동 삭제
@@ -92,8 +93,15 @@ CLI 없으면 레포 → Issues → Labels → New label 에서 수동 생성
 2. **Settings → Rules → Rulesets** → 기존 dev/main 룰셋 편집
 3. **Require status checks to pass** 체크
    - **Add checks** → `ci-result` 검색해서 추가
-   - **Require branches to be up to date before merging** 체크
-4. Save
+   - **Require branches to be up to date before merging** — dev 룰셋만 체크, **main 룰셋은 해제**
+4. **Require a pull request before merging** 체크 → **Allowed merge methods**
+   - dev 룰셋: **Squash**만
+   - main 룰셋: **Merge**만
+5. Save
+
+> main을 최신 브랜치 요구에서 빼는 이유: dev → main 머지 커밋은 dev에 다시 들어오지 않는다(dev는 squash만 받음).
+> 켜두면 다음 배포 PR마다 dev가 main보다 뒤처졌다고 막힌다. main에는 dev에서 연 PR만 들어오고,
+> PR CI는 main과 합친 결과로 돌기 때문에 꺼도 검사 범위는 같다.
 
 > `frontend`, `backend`, `infrastructure` 잡은 추가하지 말고 **`ci-result` 하나만** 걸 것.
 > 프론트만 바꾼 PR에선 backend 잡이 스킵되는데, 그걸 필수로 걸면 머지가 영원히 막힘.

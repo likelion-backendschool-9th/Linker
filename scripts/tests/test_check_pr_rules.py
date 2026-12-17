@@ -35,6 +35,10 @@ class BranchTest(unittest.TestCase):
         self.assertEqual(rules.check_branch("dev", "main", "chore"), [])
         self.assertTrue(rules.check_branch("dev", "dev", "chore"))
 
+    def test_main_takes_dev_only(self):
+        for name in ("fix/b-first-qa-ui", "chore/eleventh-main-merge", "feat/login"):
+            self.assertTrue(rules.check_branch(name, "main", name.split("/")[0]), name)
+
 
 class AgentMarkTest(unittest.TestCase):
     def test_detects_known_marks(self):

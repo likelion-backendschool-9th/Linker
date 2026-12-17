@@ -1,6 +1,6 @@
 name: PR Rules
 
-# AGENTS.md "Git workflow" 규칙 검사: PR 제목 형식, 한국어 설명, 브랜치 이름, 에이전트 표시
+# AGENTS.md "Git workflow" 규칙 검사: PR 제목 형식, 한국어 설명, 브랜치 이름, main PR은 dev에서만, 에이전트 표시
 on:
   pull_request:
     types: [opened, edited, synchronize, reopened]

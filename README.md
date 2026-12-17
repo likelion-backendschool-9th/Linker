@@ -358,8 +358,8 @@ springdoc이 만든 OpenAPI(`/v3/api-docs`)를 orval로 변환해 프론트엔�
 
 - 최신 `dev`에서 `feat/`, `fix/`, `chore/`, `docs/` 브랜치를 만들어 작업합니다.
 - 커밋은 `<type>: <한국어 설명>`, PR은 작업 브랜치 → `dev`로 올리고 CI(`ci-result`) 통과와 리뷰 후 스쿼시 병합합니다.
-- `main`·`dev`에 직접 커밋하지 않으며, `dev → main` 병합이 운영 배포입니다.
-- 에이전트(Claude, Cursor, Codex 등)의 공동 작성자·생성 표시는 커밋·PR·코드·문서 어디에도 넣지 않습니다. `frontend`에서 `pnpm install`(또는 `bash scripts/setup-git-hooks.sh`)을 실행하면 `commit-msg` 훅이 이런 줄을 지우고, CI `pr-rules`가 PR 제목·본문·커밋과 브랜치 이름 형식을 검사합니다.
+- `main`·`dev`에 직접 커밋하지 않습니다. 운영 배포는 `dev`에서 `main`으로 연 PR을 **머지 커밋**으로 병합해 시작합니다(스쿼시 금지). `main`에는 `dev`에서 연 PR만 받습니다.
+- 에이전트(Claude, Cursor, Codex 등)의 공동 작성자·생성 표시는 커밋·PR·코드·문서 어디에도 넣지 않습니다. `frontend`에서 `pnpm install`(또는 `bash scripts/setup-git-hooks.sh`)을 실행하면 `commit-msg` 훅이 이런 줄을 지우고, CI `pr-rules`가 PR 제목·본문·커밋과 브랜치 이름 형식, `main` PR이 `dev`에서 왔는지를 검사합니다.
 
 </details>
 
@@ -508,7 +508,7 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm build
 
 ```mermaid
 flowchart LR
-  Merge[dev → main 스쿼시 병합] --> Build[웹·백엔드 이미지 빌드]
+  Merge[dev → main 머지 커밋 병합] --> Build[웹·백엔드 이미지 빌드]
   Build --> GHCR[(GHCR)]
   GHCR --> Server[서버가 이미지 받기]
   Server --> Roll[백엔드 → 웹 무중단 롤링 교체]
@@ -518,7 +518,7 @@ flowchart LR
 | 항목 | 내용 |
 | --- | --- |
 | 운영 주소 | https://linker.newlecture.com |
-| 트리거 | `dev → main` PR 스쿼시 병합 시 GitHub Actions `deploy` 실행 |
+| 트리거 | `dev`에서 연 `main` PR을 머지 커밋으로 병합하면 GitHub Actions `deploy` 실행 |
 | 교체 방식 | 백엔드 → 웹 순서 무중단 롤링 교체. 실패하면 기존 컨테이너 유지 또는 이전 이미지로 복구 |
 | 서버 구성 | 호스트 Nginx(HTTPS) → Docker Nginx → 웹·백엔드, PostgreSQL·Redis·업로드 볼륨, 별도 Ollama 컨테이너 |
 
