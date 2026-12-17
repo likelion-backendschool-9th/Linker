@@ -17,10 +17,9 @@
   /* Surface */
   --color-canvas: #ffffff; /* page and card background */
   --color-canvas-soft: #f3f3f3; /* nav pill, featured card, FAQ row, toggle track */
-  --color-skeleton-from: #cfcfcf; /* page skeleton bar ends (Figma N-스켈레톤) */
-  --color-skeleton-mid: #747474; /* page skeleton bar midpoint shimmer */
-  --color-skeleton-avatar-from: #d9d9d9; /* page skeleton avatar ends (Figma 4-스켈레톤) */
-  --color-skeleton-avatar-mid: #737373; /* page skeleton avatar midpoint shimmer */
+  --color-skeleton-from: #edeff2; /* skeleton bones and avatars, flat light gray (Figma 수정본 N-스켈레톤) */
+  --color-skeleton-mid: var(--color-canvas); /* light sweep across the bones while loading */
+  --color-skeleton-team: #e5e7eb; /* 11 issue list and 14 board skeleton bones, one step darker (Figma 1176:7868, 1176:8249) */
   --color-field: #f0f0f0; /* input fill */
   --color-header-bg: rgb(
     255 255 255 / 0.8
