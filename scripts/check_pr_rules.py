@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Checks PR rules from AGENTS.md "Git workflow": title format, Korean description, branch name, agent attribution.
+"""Checks PR rules from AGENTS.md "Git workflow": title format, Korean description, branch name,
+PRs into main coming from dev only, agent attribution.
 
 Input comes from environment variables so PR text is never interpolated into a shell script:
 PR_TITLE, PR_BODY, HEAD_REF, BASE_REF, COMMITS_FILE (commit messages separated by a NUL byte).
@@ -32,8 +33,11 @@ def check_title(title):
 
 
 def check_branch(head_ref, base_ref, title_type):
-    if head_ref == "dev" and base_ref == "main":
-        return []
+    # main only takes dev itself (merged with a merge commit), so nothing reaches production that dev lacks
+    if base_ref == "main":
+        if head_ref == "dev":
+            return []
+        return ["main에는 dev에서 연 PR만 병합합니다. 작업 브랜치는 dev로 PR을 여세요: %s" % head_ref]
     match = BRANCH_RE.match(head_ref)
     if not match:
         return ["브랜치 이름은 '<type>/<kebab-case>' 형식이어야 합니다 (type: %s): %s" % (", ".join(TYPES), head_ref)]
